@@ -2,7 +2,7 @@
 
 echo ""
 echo "========================================================"
-        echo  "         Welcom to ExifTool."
+        echo  "         Welcome to ExifTool."
 echo "========================================================"
 echo ""
 
@@ -24,7 +24,7 @@ file_path="${file_path/#\~/$HOME}"
 
 if [ ! -f "$file_path" ]; then
 
-	echo "File did not exist on '$file_path'."
+	echo "File does not exist at '$file_path'."
 	exit 1
 fi
 
@@ -33,7 +33,7 @@ while true; do
 echo ""
 echo "-----------------------------------------"
 echo  "Please select what you want to show:
-"-----------------------------------------"
+-----------------------------------------
 
 1)Location & GPS.
 2)Camera & Device Info.
@@ -53,11 +53,10 @@ echo "-----------------------------------------"
 if [ "$show" != "8" ]; then
 
 	echo ""
-	echo "Processing your file. Please waite........."
+	echo "Processing your file. Please wait........."
 	echo ""
+	sleep 2
 fi
-
-sleep 2
 
 case $show in
 
@@ -105,25 +104,25 @@ case $show in
 		fi
 		;;
 	6)
-		read -rp "Are you sure you want to remove/wipe all metada in to a clean copy? (y/n): " confirm
-		if [[ "$confirm" == "y" || "$confirm" == Y ]]; then
+		read -rp "Are you sure you want to remove/wipe all metadata in to a clean copy? (y/n): " confirm
+		if [[ "$confirm" == "y" || "$confirm" == "Y" ]]; then
 			exiftool -all= "$file_path" -o "clean_$(basename "$file_path")"
-			echo "Metada wiped! saved as clean_$(basename "$file_path")"
+			echo "Metadata wiped! saved as clean_$(basename "$file_path")"
 		else
-			echo "Operation Failed."
+			echo "Operation Cancled."
 		fi
 		;;
 
 	7)
 		result=$(exiftool "$file_path")
 		if [ -z "$result" ]; then
-			echo "Nothing Found. Please Try Againe."
+			echo "Nothing Found. Please Try Again."
 		else
 			echo "$result"
 		fi
 		;;
 	8)
-		echo "Exitting menu....."
+		echo "Exiting menu....."
 		break
 		;;
 	*)
