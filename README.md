@@ -1,6 +1,6 @@
 # EXIFTOOL
 
-> This script was based of exif tool that can give the content behind the image. This script can filter your results and give you the content accordingly such that location & gps, camera & device info,google map link so you can directly spot the locaton on google map etc.Also this can remove the metadata of a picture so use it for only educational purpose.
+> This script was based of exif tool that can give the content behind the image. This script can filter your results and give you the content accordingly such that location & gps, camera & device info,google map link so you can directly spot the locaton on google map etc.Also this can remove the metadata of a picture so use it for only educational purpose.Mention that 'libimage-exiftool-perl' is required. Auto installed if root or sudo is available.
 
 ## How can you use it 
 

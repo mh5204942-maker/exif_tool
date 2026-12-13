@@ -17,8 +17,12 @@ else
 	if command -v  sudo >/dev/null 2>&1; then
 
         	sudo apt update && sudo apt install  -y libimage-exiftool-perl
-	else
+	elif [ "$(id -u)" = 0 ]; then
 		apt update && apt install -y libimage-exiftool-perl
+	else
+	echo "Error- Permission denied . Cannot install $Tool without sudo or root. "
+	echo "Please install 'linimage-exiftool-perl' manually and run this script again. "
+	exit 1
 	fi
 fi
 
