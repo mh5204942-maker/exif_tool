@@ -13,7 +13,13 @@ if command -v "$Tool" >/dev/null 2>&1; then
         sleep 2
 else
         echo "$Tool is not installed. Installing......"
-        sudo apt update && sudo apt install  -y libimage-exiftool-perl
+
+	if command -v  sudo >/dev/null 2>&1; then
+
+        	sudo apt update && sudo apt install  -y libimage-exiftool-perl
+	else
+		apt update && apt install -y libimage-exiftool-perl
+	fi
 fi
 
 echo ""
