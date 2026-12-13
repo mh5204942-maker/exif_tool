@@ -1,9 +1,10 @@
 #!/bin/bash
 
+echo ""
 echo "========================================================"
         echo  "         Welcom to ExifTool."
 echo "========================================================"
-
+echo ""
 
 Tool="exiftool"
 
@@ -15,20 +16,31 @@ else
         sudo apt update && sudo apt install  -y libimage-exiftool-perl
 fi
 
+echo ""
 read -rp "Enter The File Path: " file_path
+echo ""
+
 file_path="${file_path/#\~/$HOME}"
 
+echo ""
 echo  "Please select what you want to show:
 
 1)Location & GPS.
 2)Camera & Device Info.
 3)Date & Timestamps.
 4)Author & Software.
-5)All."
+5)Generate Google Map Link.
+6)All."
 
-read show
+echo ""
+echo "-----------------------------------------"
+read -rp "Enter the choice [1-5]: " show
+echo ""
+echo "-----------------------------------------"
 
+echo ""
 echo "Processing your file. Please waite........."
+echo ""
 
 sleep 3
 
@@ -68,6 +80,17 @@ case $show in
 		fi
                 ;;
 	5)
+		lat=$(exiftool -n -s3 -GPSLatitude "$file_path")
+		lon=$(exiftool -n -s3 -GPSLongitude "$file_path")
+		if [ -z "$lat" ] || [ -z "$lon" ]; then
+			echo "No GPS coordinates found to generate a map link."
+		else
+			echo "Click the link below to open in Google Maps:"
+			echo "https://google.com/maps?q=$lat,$lon"
+		fi
+		;;
+
+	6)
 		result=$(exiftool "$file_path")
 		if [ -z "$result" ]; then
 			echo "Nothing Found. Please Try Againe."
@@ -77,6 +100,7 @@ case $show in
 		;;
 esac
 
+echo ""
 echo "======================================================"
 echo "             Thanks for using the tool."
 echo "======================================================"
