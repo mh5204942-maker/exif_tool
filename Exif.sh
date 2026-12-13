@@ -30,7 +30,8 @@ echo  "Please select what you want to show:
 3)Date & Timestamps.
 4)Author & Software.
 5)Generate Google Map Link.
-6)All."
+6)Striping Metadata/Removing Metadata.
+7)All."
 
 echo ""
 echo "-----------------------------------------"
@@ -89,8 +90,17 @@ case $show in
 			echo "https://google.com/maps?q=$lat,$lon"
 		fi
 		;;
-
 	6)
+		read -rp "Are you sure you want to remove/wipe all metada in to a clean copy? (y/n): " confirm
+		if [[ "$confirm" == "y" || "$confirm" == Y ]]; then
+			exiftool -all= "$file_path" -o "clean_$(basename "$file_path")"
+			echo "Metada wiped! saved as clean_$(basename "$file_path")"
+		else
+			echo "Operation Failed."
+		fi
+		;;
+
+	7)
 		result=$(exiftool "$file_path")
 		if [ -z "$result" ]; then
 			echo "Nothing Found. Please Try Againe."
