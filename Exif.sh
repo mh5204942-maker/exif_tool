@@ -22,8 +22,18 @@ echo ""
 
 file_path="${file_path/#\~/$HOME}"
 
+if [ ! -f "$file_path" ]; then
+
+	echo "File did not exist on '$file_path'."
+	exit 1
+fi
+
+while true; do
+
 echo ""
+echo "-----------------------------------------"
 echo  "Please select what you want to show:
+"-----------------------------------------"
 
 1)Location & GPS.
 2)Camera & Device Info.
@@ -31,19 +41,23 @@ echo  "Please select what you want to show:
 4)Author & Software.
 5)Generate Google Map Link.
 6)Striping Metadata/Removing Metadata.
-7)All."
+7)All.
+8)Exit."
 
 echo ""
 echo "-----------------------------------------"
-read -rp "Enter the choice [1-5]: " show
+read -rp "Enter the choice [1-8]: " show
 echo ""
 echo "-----------------------------------------"
 
-echo ""
-echo "Processing your file. Please waite........."
-echo ""
+if [ "$show" != "8" ]; then
 
-sleep 3
+	echo ""
+	echo "Processing your file. Please waite........."
+	echo ""
+fi
+
+sleep 2
 
 case $show in
 
@@ -108,8 +122,15 @@ case $show in
 			echo "$result"
 		fi
 		;;
+	8)
+		echo "Exitting menu....."
+		break
+		;;
+	*)
+		echo "Invalid choice. Please enter the number between 1 and 8."
+		;;
 esac
-
+done
 echo ""
 echo "======================================================"
 echo "             Thanks for using the tool."
