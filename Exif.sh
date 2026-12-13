@@ -23,7 +23,8 @@ echo  "Please select what you want to show:
 1)Location & GPS.
 2)Camera & Device Info.
 3)Date & Timestamps.
-4)Author & Software."
+4)Author & Software.
+5)All."
 
 read show
 
@@ -34,18 +35,46 @@ sleep 3
 case $show in
 
         1)
-                exiftool "$file_path"  | grep -iE "GPS|Latitude|Longitude|Altitude|Location"
+                result=$(exiftool "$file_path"  | grep -iE "GPS|Latitude|Longitude|Altitude|Location")
+		if [ -z "$result" ]; then
+			echo "No result found about Location & GPS."
+		else
+			echo "$result"
+		fi
                 ;;
 
         2)
-                exiftool "$file_path" | grep -iE "Make|Model|Lens|Serial|Device"
+                result=$(exiftool "$file_path" | grep -iE "Make|Model|Lens|Serial|Device")
+		if [ -z "$result" ]; then
+			echo "No result found about Camera & Device Info."
+		else
+			echo "$result"
+		fi
                 ;;
         3)
-                exiftool "$file_path" | grep -iE "Date|time|Create|Modify"
+                result=$(exiftool "$file_path" | grep -iE "Date|time|Create|Modify")
+		if [ -z "$result" ]; then
+			echo "No result found about Date & Timestamps."
+		else
+			echo "$result"
+		fi
                 ;;
         4)
-                exiftool "$file_path" | grep -iE "Author|Creator|Artist|Copyright|Software|Owner"
+                result=$(exiftool "$file_path" | grep -iE "Author|Creator|Artist|Copyright|Software|Owner")
+		if [ -z "$result" ]; then
+			echo "No result found about Author & Software."
+		else
+			echo "$result"
+		fi
                 ;;
+	5)
+		result=$(exiftool "$file_path")
+		if [ -z "$result" ]; then
+			echo "Nothing Found. Please Try Againe."
+		else
+			echo "$result"
+		fi
+		;;
 esac
 
 echo "======================================================"
